@@ -1,0 +1,17 @@
+bin/
+obj/
+
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+*.db
+*.db3
+
+.env
+appsettings.Development.json
+
+.DS_Store
+Thumbs.db
