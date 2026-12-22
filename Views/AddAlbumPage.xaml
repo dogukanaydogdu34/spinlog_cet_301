@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Spinlog.ViewModels"
+             x:Class="Spinlog.Views.AddAlbumPage"
+             x:DataType="vm:AddAlbumViewModel"
+             Title="Add album">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="6" MaximumWidthRequest="640">
+
+            <Label Text="Album *" Style="{StaticResource FieldLabel}" />
+            <Entry Text="{Binding Title}" Placeholder="e.g. In Rainbows" MaxLength="100" />
+
+            <Label Text="Artist *" Style="{StaticResource FieldLabel}" />
+            <Entry Text="{Binding Artist}" Placeholder="e.g. Radiohead" MaxLength="100" />
+
+            <Label Text="Year" Style="{StaticResource FieldLabel}" />
+            <Entry Text="{Binding Year}" Placeholder="e.g. 2007" Keyboard="Numeric" MaxLength="4" />
+            <Label Text="Enter a year between 1900 and this year."
+                   Style="{StaticResource ErrorText}"
+                   IsVisible="{Binding IsYearInvalid}" />
+
+            <Label Text="Rating *" Style="{StaticResource FieldLabel}" />
+            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Stars}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:StarButton">
+                        <Button Text="{Binding Symbol}"
+                                Style="{StaticResource StarKey}"
+                                SemanticProperties.Description="{Binding Value, StringFormat='{0} stars'}"
+                                CommandParameter="{Binding Value}"
+                                Command="{Binding RateCommand, x:DataType={x:Type vm:AddAlbumViewModel},
+                                               Source={RelativeSource AncestorType={x:Type vm:AddAlbumViewModel}}}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+
+            <Label Text="Review" Style="{StaticResource FieldLabel}" />
+            <Editor Text="{Binding Review}"
+                    Placeholder="What did you think?"
+                    AutoSize="TextChanges"
+                    HeightRequest="100"
+                    MaxLength="500" />
+
+            <Button Text="Save" Command="{Binding SaveCommand}" Margin="0,12,0,0" />
+            <Label Text="{Binding StatusMessage}" Style="{StaticResource Muted}" />
+            <Label Text="{Binding ErrorMessage}"
+                   Style="{StaticResource ErrorText}"
+                   IsVisible="{Binding HasError}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
