@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:Spinlog.Views"
+       x:Class="Spinlog.AppShell"
+       Title="Spinlog">
+
+    <TabBar>
+        <ShellContent Title="Albums"
+                      Icon="tab_albums.png"
+                      ContentTemplate="{DataTemplate views:AlbumsPage}"
+                      Route="albums" />
+        <ShellContent Title="Add"
+                      Icon="tab_add.png"
+                      ContentTemplate="{DataTemplate views:AddAlbumPage}"
+                      Route="add" />
+        <ShellContent Title="Profile"
+                      Icon="tab_profile.png"
+                      ContentTemplate="{DataTemplate views:ProfilePage}"
+                      Route="profile" />
+    </TabBar>
+
+</Shell>
