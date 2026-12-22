@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Spinlog.ViewModels"
+             xmlns:models="clr-namespace:Spinlog.Models"
+             x:Class="Spinlog.Views.AlbumsPage"
+             x:DataType="vm:AlbumsViewModel"
+             Title="Albums">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto"
+          RowSpacing="10"
+          Padding="16"
+          MaximumWidthRequest="640">
+
+        <SearchBar Grid.Row="0"
+                   Text="{Binding SearchText}"
+                   Placeholder="Search by album or artist" />
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="12" IsVisible="{Binding HasError}">
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorText}" VerticalOptions="Center" />
+            <Button Text="Try again" Command="{Binding LoadCommand}" />
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Albums}"
+                        EmptyView="{Binding EmptyMessage}"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Album">
+                    <Border Style="{StaticResource Card}">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="14">
+                            <Border Grid.Column="0" Style="{StaticResource Cover}">
+                                <Label Text="{Binding Initials}" Style="{StaticResource CoverText}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding Title}" Style="{StaticResource ItemTitle}" />
+                                <Label Text="{Binding Subtitle}" Style="{StaticResource Muted}" />
+                                <Label Text="{Binding Stars}" Style="{StaticResource Stars}" />
+                                <Label Text="{Binding Review}" IsVisible="{Binding HasReview}" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="2"
+                                    Text="Delete"
+                                    Style="{StaticResource QuietButton}"
+                                    Command="{Binding DeleteCommand, x:DataType={x:Type vm:AlbumsViewModel},
+                                                       Source={RelativeSource AncestorType={x:Type vm:AlbumsViewModel}}}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <VerticalStackLayout Grid.Row="3">
+            <Label Text="{Binding DeleteError}" Style="{StaticResource ErrorText}" />
+            <Label Text="{Binding StatusMessage}" Style="{StaticResource Muted}" />
+        </VerticalStackLayout>
+
+        <ActivityIndicator Grid.Row="2"
+                           IsRunning="{Binding LoadCommand.IsRunning}"
+                           IsVisible="{Binding LoadCommand.IsRunning}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+
+</ContentPage>
