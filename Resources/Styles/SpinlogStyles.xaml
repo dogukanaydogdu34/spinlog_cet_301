@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:models="clr-namespace:Spinlog.Models"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="CardLight">#F6F3F1</Color>
+    <Color x:Key="CardDark">#2B2827</Color>
+    <Color x:Key="StarLight">#8A5A00</Color>
+    <Color x:Key="StarDark">#F5C04E</Color>
+    <Color x:Key="ErrorLight">#A32020</Color>
+    <Color x:Key="ErrorDark">#FF9A8F</Color>
+
+    <Color x:Key="Cover0">#8C2F39</Color>
+    <Color x:Key="Cover1">#1F5F8B</Color>
+    <Color x:Key="Cover2">#2E6B4F</Color>
+    <Color x:Key="Cover3">#6A3D7C</Color>
+    <Color x:Key="Cover4">#8A4B14</Color>
+    <Color x:Key="Cover5">#3D4A5C</Color>
+
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="14" />
+    </Style>
+
+    <Style x:Key="Cover" TargetType="Border" x:DataType="models:Album">
+        <Setter Property="BackgroundColor" Value="{StaticResource Cover0}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="WidthRequest" Value="56" />
+        <Setter Property="HeightRequest" Value="56" />
+        <Setter Property="VerticalOptions" Value="Start" />
+        <Style.Triggers>
+            <DataTrigger TargetType="Border" Binding="{Binding CoverIndex}" Value="1">
+                <Setter Property="BackgroundColor" Value="{StaticResource Cover1}" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding CoverIndex}" Value="2">
+                <Setter Property="BackgroundColor" Value="{StaticResource Cover2}" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding CoverIndex}" Value="3">
+                <Setter Property="BackgroundColor" Value="{StaticResource Cover3}" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding CoverIndex}" Value="4">
+                <Setter Property="BackgroundColor" Value="{StaticResource Cover4}" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding CoverIndex}" Value="5">
+                <Setter Property="BackgroundColor" Value="{StaticResource Cover5}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="CoverText" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource White}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="ItemTitle" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="17" />
+    </Style>
+
+    <Style x:Key="BigNumber" TargetType="Label" BasedOn="{StaticResource ItemTitle}">
+        <Setter Property="FontSize" Value="32" />
+    </Style>
+
+    <Style x:Key="Muted" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray200}}" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <Style x:Key="Stars" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource StarLight}, Dark={StaticResource StarDark}}" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <Style x:Key="FieldLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Margin" Value="0,8,0,0" />
+    </Style>
+
+    <Style x:Key="ErrorText" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <Style x:Key="StarKey" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource StarLight}, Dark={StaticResource StarDark}}" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="WidthRequest" Value="48" />
+        <Setter Property="HeightRequest" Value="48" />
+    </Style>
+
+    <Style x:Key="QuietButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="VerticalOptions" Value="Start" />
+    </Style>
+
+</ResourceDictionary>
