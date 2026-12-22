@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Spinlog.ViewModels"
+             xmlns:models="clr-namespace:Spinlog.Models"
+             x:Class="Spinlog.Views.ProfilePage"
+             x:DataType="vm:ProfileViewModel"
+             Title="Profile">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16" MaximumWidthRequest="640">
+
+            <HorizontalStackLayout Spacing="12" IsVisible="{Binding HasError}">
+                <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorText}" VerticalOptions="Center" />
+                <Button Text="Try again" Command="{Binding LoadCommand}" />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding AlbumCount}" Style="{StaticResource BigNumber}" />
+                        <Label Text="albums logged" Style="{StaticResource Muted}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding AverageRating, StringFormat='{0:F1}'}" Style="{StaticResource BigNumber}" />
+                        <Label Text="average rating" Style="{StaticResource Muted}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Your top three" Style="{StaticResource ItemTitle}" />
+            <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding TopAlbums}">
+                <BindableLayout.EmptyView>
+                    <Label Text="Add an album to see it here." Style="{StaticResource Muted}" />
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Album">
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="14">
+                            <Border Grid.Column="0" Style="{StaticResource Cover}">
+                                <Label Text="{Binding Initials}" Style="{StaticResource CoverText}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" Style="{StaticResource ItemTitle}" />
+                                <Label Text="{Binding Stars}" Style="{StaticResource Stars}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="How you rate" Style="{StaticResource ItemTitle}" />
+            <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding RatingRows}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:RatingRow">
+                        <Grid ColumnDefinitions="96, *, 32" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="{Binding Stars}" Style="{StaticResource Stars}" />
+                            <ProgressBar Grid.Column="1" Progress="{Binding Share}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="{Binding Count}" HorizontalOptions="End" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
